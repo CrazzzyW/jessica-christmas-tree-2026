@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#061b1c">
+  <title>Jessica 的圣诞树 · A Little Christmas Magic</title>
+  <meta name="description" content="送你一棵会闪烁的圣诞树。和 Jessica、小新一起，在轻柔的雪里，收藏一点圣诞的温暖。">
+  <meta property="og:title" content="送你一棵圣诞树 · Jessica">
+  <meta property="og:description" content="彩灯在闪，雪花在飘，小新也在轻轻摇头。愿你的冬天，有光也有温暖。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ctext y='48' font-size='48'%3E🎄%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="page">
+    <main>
+      <section class="greeting" aria-labelledby="title">
+        <h1 id="title">Merry<br><em>Christmas.</em></h1>
+        <div class="controls">
+          <div class="toggles">
+            <button id="lights-toggle" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3Z"/></svg><span>彩灯 · 闪烁</span></button>
+            <button id="snow-toggle" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M17 19l-1-4 4-1M4 14l4 1-1 4M17 5l-1 4 4 1"/></svg><span>飘雪 · 开启</span></button>
+          </div>
+          <button id="share" class="share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 12v8h14v-8"/></svg>分享</button>
+        </div>
+      </section>
+      <figure class="tree-scene" role="img" aria-label="挂满金红色装饰和彩色闪烁灯串的常青圣诞树，树顶有金色星星，树下摆着礼物。">
+        <div class="tree-halo"></div>
+        <canvas id="tree" width="1400" height="1520" aria-hidden="true"></canvas>
+        <canvas id="lights" width="1400" height="1520" aria-hidden="true"></canvas>
+      </figure>
+    </main>
+    <aside class="signature" aria-label="Jessica 与随彩灯摇头的小新">
+      <div class="signature-text"><span class="jessica">Jessica</span><svg class="signature-swish" viewBox="0 0 150 16" aria-hidden="true"><path d="M3 13C48 1 94 0 144 8M88 10l27-2"/></svg></div>
+      <img id="shinchan" src="shinchan.png" width="100" height="100" alt="戴着圣诞帽、微笑着的蜡笔小新">
+    </aside>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="share-dialog"><form method="dialog"><h2>把星光送给朋友</h2><p>复制下面的网址，就能分享这棵圣诞树。</p><input id="share-url" type="url" aria-label="圣诞树分享网址" readonly><button id="copy-link" class="share" type="button">复制网址</button><button class="dialog-close" value="close">返回圣诞树</button></form></dialog>
+  <noscript><p class="noscript">开启浏览器 JavaScript，即可欣赏闪烁的圣诞树。圣诞快乐！</p></noscript>
+</body>
+</html>
